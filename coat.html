@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coat Animation</title>
+
+  <!-- es-module-shims must load first so the importmap below is processed -->
+  <script async src="https://ga.jspm.io/npm:es-module-shims@1.6.3/dist/es-module-shims.js" crossorigin="anonymous"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "gsap":          "https://cdn.jsdelivr.net/npm/gsap@3.12.2/index.js",
+      "three":         "https://unpkg.com/three@0.154.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.154.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      padding: 0;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      /* Dark base so the lightning canvas beneath is seamless */
+      background: #0a0a0a;
+    }
+
+    /* ── Coat wrap elements ─────────────────────────────────────────────────── */
+    #coatWrap,
+    #coatWrap2,
+    #coatWrap3,
+    #coatWrap4,
+    #coatWrap5,
+    #coatWrap6,
+    #coatWrap7,
+    #coatWrap8,
+    #coatWrap9,
+    #coatWrap10,
+    #coatWrap11,
+    #coatWrap12,
+    #coatWrap13,
+    #coatWrap14,
+    #coatWrap15,
+    #coatWrap16,
+    #coatWrap17,
+    #coatWrap18,
+    #coatWrap19,
+    #coatWrap20 {
+      position: relative;
+      overflow: hidden;
+      perspective: 800px;
+      transform-origin: 50% 15%;
+      will-change: transform;
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      z-index: 20;
+    }
+
+    #coatWrap3 {
+      /* display: none; */
+    }
+
+    .coatStrip {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      background-repeat: no-repeat;
+      transform-origin: 50% 15%;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+
+    /* The lightning canvas and fog overlay are injected by coat.js at z-index 0/1.
+       Coat elements live at z-index 20+, so they always render above. */
+  </style>
+</head>
+<body>
+  <div id="coatWrap"   aria-label="Coat Animation"></div>
+  <div id="coatWrap2"  aria-label="Coat 2 Animation"></div>
+  <div id="coatWrap3"  aria-label="Coat 3 Animation"></div>
+  <div id="coatWrap4"  aria-label="Coat 4 Animation"></div>
+  <div id="coatWrap5"  aria-label="Coat 5 Animation"></div>
+  <div id="coatWrap6"  aria-label="Face Animation"></div>
+  <div id="coatWrap7"  aria-label="Hair Animation"></div>
+  <div id="coatWrap8"  aria-label="Accessory Animation"></div>
+  <div id="coatWrap9"  aria-label="Collar Animation"></div>
+  <div id="coatWrap10" aria-label="Hair 2 Animation"></div>
+  <div id="coatWrap11" aria-label="Hair 3 Animation"></div>
+  <div id="coatWrap12" aria-label="Hair 4 Animation"></div>
+  <div id="coatWrap13" aria-label="Hair 5 Animation"></div>
+  <div id="coatWrap14" aria-label="Hair 6 Animation"></div>
+  <div id="coatWrap15" aria-label="Hair 8 Animation"></div>
+  <div id="coatWrap16" aria-label="Hair 9 Animation"></div>
+  <div id="coatWrap17" aria-label="Patch Animation"></div>
+  <div id="coatWrap18" aria-label="Hair 10 Animation"></div>
+  <div id="coatWrap19" aria-label="Hair 10 Animation"></div>
+  <div id="coatWrap20" aria-label="Hair 11 Animation"></div>
+
+  <!--
+    coat.js is an ES module that:
+      1. Runs all coat / hair / wind strip animations via GSAP
+      2. Injects the lightning canvas at z-index 0 (background)
+      3. Injects the fog overlay div at z-index 1
+    No separate lightning script tag is needed.
+  -->
+  <script type="module" src="/coat.js"></script>
+</body>
+</html>
